@@ -94,7 +94,7 @@ Replace the two brackets: your project's name, and who you are and how you like 
 1. **Open your folder in the tool.** Track A: in Codex, add the folder as a project.
 2. **Paste the prompt:** open `routines.md` and paste the prompt under "Draft the project description" into the chat.
 3. **Read the plan** it shows you, then answer "ok" or correct it.
-4. **Let it write** `project-description.md`. Tracks without folder access: copy the answer into the file yourself.
+4. **Let it write** `project-description.md`. On Claude's free plan there is no folder access: copy the answer into the file yourself.
 5. **Go through each heading yourself:**
     - Question and purpose: would you say it this way?
     - Current approach: what you actually do now, not what an old plan said.
@@ -108,7 +108,7 @@ Replace the two brackets: your project's name, and who you are and how you like 
 
 <div class="do" markdown="1">
 
-Run "Create the dashboard" from `routines.md`.
+Run "Create the dashboard" from `routines.md`. It fills in `dashboard.html`: open that file in your browser.
 
 Take a look at the dashboard: Are you happy with this? Answer a few questions
 

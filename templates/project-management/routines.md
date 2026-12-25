@@ -9,10 +9,10 @@ Some files in sources/ are Word or PDF. Convert each one into a .md file next to
 Here is my proposal and notes. Fill in project-description.md using its headings (the empty template is attached). Cite every claim as file:line. Flag every gap and contradiction you find. Keep open questions as questions. Show me your plan first.
 
 ## Create the dashboard
-From the project description and notes, create dashboard.md with the template structure. Quote the source for every item. Mark anything ambiguous as UNCLEAR.
+From the project description and notes, fill in dashboard.html: keep its <head> and styles, and change only what is inside <main>. Quote the source for every item. Mark anything ambiguous as UNCLEAR.
 
 ## Weekly review
-Read HANDOFF.md, dashboard.md and this week's new files in inbox/. (1) Produce a new full dashboard.md; keep "My notes" unchanged. (2) List what changed since last week. (3) Under "Source coverage", say how many items you took from each file and what you did not read. (4) Propose, but don't make, any changes to project-description.md, each with a reason and its source.
+Read HANDOFF.md, dashboard.html and this week's new files in inbox/. (1) Produce a new full dashboard.html, same styles; keep "My notes" unchanged. (2) List what changed since last week. (3) Under "Source coverage", say how many items you took from each file and what you did not read. (4) Propose, but don't make, any changes to project-description.md, each with a reason and its source.
 
 ## Meeting to actions
 From these meeting notes, list: decisions; action items (owner, due date — only if stated, else UNCLEAR); open questions; and a 5-line follow-up message in my voice (voice.md, if it is filled in). Quote the line each item comes from.

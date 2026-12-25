@@ -48,7 +48,7 @@ Expect to write a good part of this yourself; that is the point of the exercise.
 
 ## Step 4 · Dashboard (10 min)
 
-**File:** `dashboard.md`
+**File:** `dashboard.html`
 
 Run "Create the dashboard".
 
@@ -87,6 +87,6 @@ Run "Handoff" at the end of the session: what you did, decisions, open questions
 
 1. New material into `inbox/`, named with its date.
 2. New chat → "Weekly review".
-3. Accept or reject each proposed change to `project-description.md`; replace `dashboard.md`.
+3. Accept or reject each proposed change to `project-description.md`; replace `dashboard.html`.
 4. Move processed files from `inbox/` to `sources/`.
 5. End with "Handoff".

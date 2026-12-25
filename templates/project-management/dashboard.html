@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard: [name]</title>
+<!--
+  For the assistant: keep this <head> and its styles exactly as they are.
+  Change only what is inside <main>. Keep the "My notes" section word for word.
+  Classes you can use: tag high / tag mid / tag low (priority), unclear (for UNCLEAR), src (source citations).
+-->
+<style>
+  :root { --ink: #111; --soft: #555; --rule: #111; --tint: #f6f6f4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #fff; font: 300 16px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 64rem; margin: 0 auto; padding: 5rem 2.5rem 4rem; }
+  .kicker { margin: 0 0 1rem; color: var(--soft); text-transform: uppercase; letter-spacing: .18em; font-size: .78rem; font-weight: 500; }
+  h1 { font-weight: 400; font-size: 2.3rem; line-height: 1.2; margin: 0 0 1.2rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: .4rem 2rem; margin: 0 0 1rem; padding: 0; list-style: none; color: var(--soft); font-size: .85rem; }
+  .meta b { font-weight: 500; color: var(--ink); text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; margin-right: .4rem; }
+  h2 { font-weight: 400; font-size: 1.45rem; margin: 3rem 0 1rem; padding-top: 1.3rem; border-top: 1px solid var(--rule); }
+  strong, b { font-weight: 600; }
+  a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  code { font: .85em "IBM Plex Mono", ui-monospace, monospace; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .9rem; }
+  th, td { text-align: left; vertical-align: top; padding: .6rem .7rem; border-bottom: 1px solid #ddd; }
+  th { font-weight: 500; text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; border-bottom: 1px solid var(--rule); }
+  ul { padding-left: 1.2rem; } li { margin: .45rem 0; }
+  .tag { display: inline-block; padding: .05rem .5rem; border: 1.5px solid var(--ink); font-size: .68rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+  .tag.high { background: var(--ink); color: #fff; }
+  .tag.low { border-style: dashed; color: var(--soft); border-color: var(--soft); }
+  .unclear { font-weight: 600; letter-spacing: .08em; font-size: .78em; text-transform: uppercase; border-bottom: 1.5px dashed var(--ink); }
+  .src { display: block; margin-top: .25rem; color: var(--soft); font-size: .8rem; }
+  .note { color: var(--soft); font-size: .88rem; }
+  .notes { position: relative; margin: 1.6rem 0; padding: .8rem 1.4rem; border: 1.5px solid var(--ink); background: var(--tint); }
+  blockquote { margin: .8rem 0; padding-left: 1rem; border-left: 1.5px solid var(--ink); color: var(--soft); }
+  @media (max-width: 700px) { main { padding: 2.5rem 1.2rem; } table { font-size: .82rem; } }
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">Dashboard</p>
+<h1>[name]</h1>
+<ul class="meta">
+  <li><b>Stage</b>[ ]</li>
+  <li><b>Last refresh</b>[date]</li>
+  <li><b>Sources checked</b>[list]</li>
+</ul>
+
+<h2>Priorities</h2>
+<table>
+  <thead><tr><th>Priority</th><th>Status</th><th>Next action</th><th>Owner</th><th>Due</th></tr></thead>
+  <tbody>
+    <!-- One row per item. Example row:
+    <tr><td><span class="tag high">High</span></td><td>…</td><td>…<span class="src">file.md:12</span></td><td><span class="unclear">Unclear</span></td><td>…</td></tr>
+    -->
+  </tbody>
+</table>
+
+<h2>Decisions needed</h2>
+<ul>
+</ul>
+
+<h2>Recent decisions (dated)</h2>
+<ul>
+</ul>
+
+<h2>Source coverage: what this refresh did and did not read</h2>
+<ul>
+</ul>
+
+<h2>My notes (never overwrite this section)</h2>
+<div class="notes">
+<p>-</p>
+</div>
+
+
+</main>
+</body>
+</html>
