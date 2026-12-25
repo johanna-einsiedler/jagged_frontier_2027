@@ -6,7 +6,7 @@ title: "Personalized call radar"
 
 Every Monday, ChatGPT searches the web for new funding calls, calls for papers, conference deadlines and job ads, scores them against your research profile, and sends you the list.
 
-**You need:** a free ChatGPT account. Nothing to install, no code.
+**You need:** a free ChatGPT account. Nothing to install, no code. Other assistants work too, some only on a paid plan: see the end of the page.
 
 **How it works:** a scheduled task in ChatGPT is a prompt that runs by itself at a time you choose. You write the prompt once: who you are, where to look, and what the list should look like.
 
@@ -129,11 +129,25 @@ You can also type into any chat: "Run this every Monday morning", followed by th
 
 To edit the task: open **Scheduled**, then the task, then edit the prompt or the schedule.
 
+## Other assistants
+
+The same prompt works in other assistants with scheduled tasks. Steps 1–4 and 6 stay the same; only step 5 is different.
+
+| Assistant | Plan | Where to schedule it |
+| --- | --- | --- |
+| **ChatGPT** | Free (3 active tasks) | **Scheduled** in the sidebar → **New task** |
+| **Gemini** | Google's help page describes scheduled actions with and without a Google AI plan; up to 10 active | Ask in a chat on gemini.google.com ("every Monday morning, …"), or **Settings and help → Scheduled actions** |
+| **Claude** | Paid plans (Pro and up) | **Scheduled** in the sidebar → **New task** |
+| **Perplexity** | Pro and up | Your profile → **Tasks** → **+** → **Scheduled** |
+
 ---
 
 ## Sources
 
 - Scheduled tasks in ChatGPT: limits for Free (3 active tasks, at most once a day, time windows), notifications and the Scheduled page: [OpenAI Help](https://help.openai.com/en/articles/10291617)
+- Gemini scheduled actions: [Google Gemini Help](https://support.google.com/gemini/answer/16316416)
+- Claude scheduled tasks, on paid plans: [Claude Help Center](https://support.claude.com/en/articles/13854387)
+- Perplexity Tasks, on Pro and higher plans: Perplexity's Tasks page in your profile (no public help page found)
 - fundingradar.eu sources and digest: [about page](https://fundingradar.eu/about)
 
 Checked 25 Dec 2026. Plans and limits change often.
