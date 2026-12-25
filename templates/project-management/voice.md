@@ -1,6 +1,6 @@
-# Voice: style guide for drafts
+# Voice: style guide for drafts (optional)
 
-Not filled yet. To fill it (Step 6): paste 3 of your own non-sensitive emails and ask for a short style guide with these headings. Then replace this text.
+Optional. Fill it in if you want the assistant to draft messages that sound like you: paste 3 of your own non-sensitive emails into a separate chat, ask for a short style guide with the headings below, and paste the result here. Left empty, the routines draft in a neutral style.
 
 - Greeting:
 - Formality:

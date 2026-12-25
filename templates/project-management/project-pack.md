@@ -18,6 +18,7 @@ Rules:
 - Every item you add must quote its source (file + line). If there is no source, say so.
 - If something is ambiguous (dates, owners, deadlines), mark it UNCLEAR instead of guessing.
 - Never invent commitments, dates or names in drafts.
+- After writing or refreshing dashboard.md, list each item with the source line it comes from (file:line), and drop any item you cannot trace.
 - When two sources disagree, list both and ask which holds.
 
 ---

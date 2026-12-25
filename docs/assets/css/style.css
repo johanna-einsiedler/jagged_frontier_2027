@@ -1,0 +1,81 @@
+/* Follows johannaeinsiedler.com: black on white, light sans, right-aligned uppercase sidebar, thin rules */
+:root {
+  --ink: #111;
+  --soft: #555;
+  --rule: #111;
+  --tint: #f6f6f4;
+  --sidebar: 22rem;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font: 300 17px/1.65 "Inter", system-ui, sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: var(--sidebar);
+  border-right: 1px solid var(--rule);
+  padding: 9rem 3rem 2rem 2rem;
+  overflow-y: auto;
+}
+.sidebar nav { display: flex; flex-direction: column; align-items: flex-end; gap: 1.1rem; }
+.sidebar a {
+  color: var(--soft); text-decoration: none;
+  text-transform: uppercase; letter-spacing: .18em; font-size: .82rem; text-align: right;
+}
+.sidebar a:hover { color: var(--ink); }
+.sidebar a.home {
+  color: var(--ink); font-weight: 500;
+  padding-bottom: 1.1rem; margin-bottom: .4rem; border-bottom: 1px solid var(--rule);
+}
+
+/* Main column */
+.content { margin-left: var(--sidebar); padding: 8rem 3rem 4rem; max-width: calc(var(--sidebar) + 46rem); }
+h1 { font-weight: 400; font-size: 2.4rem; line-height: 1.2; margin: 0 0 1.5rem; }
+h2 { font-weight: 400; font-size: 1.6rem; margin: 3.5rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+h3 { font-weight: 500; font-size: 1.05rem; margin: 2rem 0 .5rem; }
+strong { font-weight: 600; }
+a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+code {
+  font: .85em "IBM Plex Mono", ui-monospace, monospace;
+  text-decoration: underline dashed 1px; text-underline-offset: .35em; padding: 0 .1em;
+}
+hr { border: 0; border-top: 1px solid var(--rule); margin: 3rem 0; }
+table { border-collapse: collapse; width: 100%; margin: 1.2rem 0; font-size: .92rem; }
+th, td { text-align: left; vertical-align: top; padding: .55rem .7rem; border-bottom: 1px solid #ddd; }
+th { font-weight: 500; text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; border-bottom: 1px solid var(--rule); }
+footer { margin-top: 5rem; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--soft); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+
+/* Boxes: where participants act, and where they check */
+.do, .check {
+  position: relative;
+  margin: 1.6rem 0;
+  padding: 1.6rem 1.4rem .6rem;
+  border: 1.5px solid var(--ink);
+}
+.do { background: var(--tint); }
+.check { border-style: dashed; }
+.do::before, .check::before {
+  position: absolute; top: -.75em; left: 1rem;
+  padding: 0 .5rem; background: #fff;
+  font: 500 .72rem/1.5 "Inter", sans-serif; letter-spacing: .2em; text-transform: uppercase;
+}
+.do::before { content: "Do"; }
+.check::before { content: "Check"; }
+.do > :first-child, .check > :first-child { margin-top: 0; }
+
+/* Notes still to be written during the run-through */
+.todo { color: var(--soft); font-style: italic; font-size: .9rem; }
+
+/* Narrow screens: sidebar on top */
+@media (max-width: 900px) {
+  .sidebar { position: static; width: auto; border-right: 0; border-bottom: 1px solid var(--rule); padding: 2rem; }
+  .sidebar nav { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: baseline; gap: .6rem 1.2rem; }
+  .sidebar a.home { border: 0; padding: 0; margin: 0; }
+  .content { margin: 0; padding: 2rem; }
+}

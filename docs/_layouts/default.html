@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | default: site.title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <nav id="toc">
+      <a class="home" href="{{ '/' | relative_url }}">Jagged Frontier</a>
+    </nav>
+  </aside>
+  <main class="content">
+    {{ content }}
+    <footer>Jagged Frontier 2027 · Johanna Einsiedler</footer>
+  </main>
+  <script>
+    // Sidebar: one link per h2 on the page
+    const toc = document.getElementById('toc');
+    document.querySelectorAll('main h2').forEach((h, i) => {
+      if (!h.id) h.id = 's' + i;
+      const a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent.replace(/\s*\(.*\)\s*$/, '');
+      toc.appendChild(a);
+    });
+  </script>
+</body>
+</html>
