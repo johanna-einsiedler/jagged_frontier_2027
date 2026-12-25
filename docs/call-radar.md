@@ -4,41 +4,19 @@ title: "Personalized call radar"
 
 # Personalized call radar
 
-Every Monday, ChatGPT searches the web for new funding calls, calls for papers, conference deadlines and job ads, scores them against your research profile, and sends you the list.
+Once a week, have an AI search the web for new funding calls, calls for papers, conference deadlines and job ads that match your profile and send you the list.
 
-**You need:** a free ChatGPT account. Nothing to install, no code. Other assistants work too, some only on a paid plan: see the end of the page.
+**You need:** a free ChatGPT account. Other AI assistants work too, but require a paid account. This tutorial uses the free ChatGPT version, the setup is very similar: see [Other assistants](#other-assistants) at the end of this page.
 
-**How it works:** a scheduled task in ChatGPT is a prompt that runs by itself at a time you choose. You write the prompt once: who you are, where to look, and what the list should look like.
+**How it works:** You write a prompt that contains information about who you are, where the AI should look, and what the weekly digest should look like. The task then runs every week.
 
-<div class="check" markdown="1">
-
-What to know before you start:
-
-1. **Free accounts can have 3 active tasks.** A recurring task can run at most once a day, and on Free you pick a time window (morning, afternoon, night), not an exact time. A weekly digest fits easily.
-2. **Web search is uneven.** Some weeks it misses calls, repeats old ones, or gets a deadline wrong. Always check the deadline on the call's own page before you act on it.
-3. **It has no reliable memory of what it sent you.** Telling it to skip earlier items helps, but expect some repeats.
-
-</div>
-
-## 1 · Try fundingradar.eu first
-
-[fundingradar.eu](https://fundingradar.eu/about) already covers part of the funding side for free. It refreshes about 25 funding sources daily, including the EU Funding & Tenders Portal, UKRI, SNSF, DFG, NWO, Grants.gov and the Novo Nordisk Foundation. Its email digest ranks calls against keywords you set, and you don't need an account.
-
-<div class="do" markdown="1">
-
-Subscribe to the fundingradar.eu digest, weekly, with your keywords, and confirm the email it sends you.
-
-</div>
-
-It does not cover most foundations outside its list, conferences and calls for papers, or most fellowships and jobs. That is what your ChatGPT digest adds.
-
-## 2 · Write your profile
+## 1 · Write your profile
 
 The profile decides what makes the list. Short and concrete beats complete. The section "Leave out" matters most: it keeps the digest short.
 
 <div class="do" markdown="1">
 
-Copy this block into a note and fill in the brackets:
+Copy this block into a note. Fill in the brackets yourself, or let ChatGPT do it in step 2:
 
 ```text
 MY PROFILE
@@ -52,7 +30,33 @@ Jobs and fellowships: [e.g. assistant professor, tenure track, in Europe]
 Leave out: [e.g. calls for PhD students only, clinical trials, anything needing a permanent position]
 ```
 
-Stuck? Paste the block into a normal ChatGPT chat and ask: "Interview me, one question at a time and at most eight questions, then fill in this profile. Use only what I tell you."
+</div>
+
+## 2 · Let ChatGPT fill it in from your work
+
+ChatGPT writes a sharper profile when it can see what you have done: your publications, and calls you applied to before.
+
+<div class="do" markdown="1">
+
+1. Open a **new chat** in ChatGPT and paste the prompt below, with your profile block and your Google Scholar link.
+2. Attach a few files: your CV, two or three of your papers, and the texts of calls you applied to before.
+3. Answer its questions, then read the profile it gives you. Correct anything that is off, and keep it to one screen.
+
+```text
+Fill in the profile below for me. Use my Google Scholar page and the files I attach: my CV, my papers, and calls I applied to before. Use only what is in them or what I tell you, and do not guess.
+Ask me, one question at a time, about anything you cannot tell from them, especially what to leave out.
+Then show me the finished profile.
+
+My Google Scholar page: [link]
+
+[paste the profile block from step 1]
+```
+
+</div>
+
+<div class="check" markdown="1">
+
+Only attach what you would be fine sharing with ChatGPT. Published papers and public call texts are fine; unpublished applications, reviews and anything with other people's data are not. Free accounts can only upload a few files.
 
 </div>
 
@@ -62,7 +66,7 @@ Open web search alone is uneven. A fixed list of places you trust makes it much 
 
 <div class="do" markdown="1">
 
-Write down 5–10 web addresses, one per line: the calls page of each funder you care about, a job board for your field, a conference list or society page.
+[fundingradar.eu](https://fundingradar.eu/about) is already in the prompt: it collects open calls from about 25 funders, including the EU Funding & Tenders Portal, UKRI, SNSF, DFG, NWO, Grants.gov and the Novo Nordisk Foundation. Add 5–10 more web addresses, one per line: the calls page of each funder it does not cover, a job board for your field, a conference list or society page.
 
 </div>
 
@@ -88,6 +92,7 @@ Run it once by hand before you schedule it, so you can fix it while you watch.
 Search the web for new funding calls, calls for papers, conference deadlines and job ads that fit my profile below.
 
 Check these sources first:
+https://fundingradar.eu (search it for the topics in my profile)
 [your 5–10 addresses, one per line]
 Then search more widely.
 
@@ -123,7 +128,6 @@ You can also type into any chat: "Run this every Monday morning", followed by th
 
 1. Look back at the four digests. What did you act on? What was noise? What did you hear about elsewhere that it missed?
 2. Sharpen "Leave out" in the profile, and add the sources of anything it missed.
-3. Compare with the fundingradar.eu emails: would they alone have covered your funding side?
 
 </div>
 
