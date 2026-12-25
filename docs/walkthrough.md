@@ -8,7 +8,7 @@ Build a personalized project management system for an ongoing project of yours, 
 
 **You need:** a laptop, one of the desktop apps (ChatGPT or Claude) with at least a free account, and 2–4 short documents about a project of yours (a proposal or summary, some notes). Only use public, synthetic or your own non-sensitive material.
 
-## 1 · Download the template (5 min)
+## 1 · Download the template
 
 <div class="do" markdown="1">
 
@@ -16,7 +16,7 @@ Build a personalized project management system for an ongoing project of yours, 
 
 </div>
 
-## 2 · Think of a use case (10 min)
+## 2 · Think of a use case
 
 The setup mainly pays off for a project that goes on for a longer period of time and keeps changing.
 
@@ -30,7 +30,7 @@ The setup mainly pays off for a project that goes on for a longer period of time
 
 Some typical examples: a thesis chapter, a research project with co-authors, a grant application, a course you teach or assist, a workshop you organise.
 
-## 3 · Answer the guiding questions (10 min)
+## 3 · Answer the guiding questions
 
 <div class="do" markdown="1">
 
@@ -43,7 +43,7 @@ Open `sources/00_use_case.md` in the template folder and write a few lines under
 
 </div>
 
-## 4 · Setup (10 min)
+## 4 · Setup
 
 <div class="do" markdown="1">
 
@@ -57,7 +57,7 @@ Open `sources/00_use_case.md` in the template folder and write a few lines under
 | **A · ChatGPT / Codex** | ChatGPT desktop app (macOS, Windows), switch to **Codex** | Yes: pick the folder as a project | Free plan includes Codex; usage limits are low and shared with other ChatGPT agent features |
 | **B · Claude desktop** | Claude desktop app | With a paid plan (Cowork). Free plan: paste `project-pack.md` instead | Free / Pro |
 
-## 5 · Put your material in `sources/` (10 min)
+## 5 · Put your material in `sources/`
 
 <div class="do" markdown="1">
 
@@ -74,7 +74,7 @@ Would you paste each document into an AI tool? If not, leave it out or replace t
 
 </div>
 
-## 6 · Fill in `AGENTS.md` (10 min)
+## 6 · Fill in `AGENTS.md`
 
 <div class="do" markdown="1">
 
@@ -87,7 +87,7 @@ Replace the two brackets: your project's name, and who you are and how you like 
 | A · Codex | Automatically: Codex reads `AGENTS.md` in the project folder |
 | B · Claude | Cowork: give it the folder and start with "Read AGENTS.md first". Free plan: paste `project-pack.md` |
 
-## 7 · Draft the project description (20 min)
+## 7 · Draft the project description
 
 <div class="do" markdown="1">
 
@@ -104,7 +104,7 @@ Replace the two brackets: your project's name, and who you are and how you like 
 
 </div>
 
-## 8 · Create the dashboard (10 min)
+## 8 · Create the dashboard
 
 <div class="do" markdown="1">
 
@@ -114,7 +114,7 @@ Take a look at the dashboard: Are you happy with this? Answer a few questions
 
 </div>
 
-## 9 · Regular routines (40 min)
+## 9 · Regular routines
 
 Each routine is a prompt in `routines.md`. Start a new chat for each one: the folder carries the context, not the chat.
 
@@ -133,7 +133,7 @@ Each routine is a prompt in `routines.md`. Start a new chat for each one: the fo
 
 </div>
 
-## 10 · Stress-test and handoff (20 min)
+## 10 · Stress-test and handoff
 
 <div class="do" markdown="1">
 
@@ -142,7 +142,7 @@ Each routine is a prompt in `routines.md`. Start a new chat for each one: the fo
 
 </div>
 
-## 11 · Test it on a week of your own (25 min)
+## 11 · Test it on a week of your own
 
 <div class="do" markdown="1">
 
