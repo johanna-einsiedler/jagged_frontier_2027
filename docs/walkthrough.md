@@ -159,7 +159,16 @@ Put it in `inbox/`, run the weekly review (step 9), and check: did the assistant
 
 ---
 
-## Sources for the tool facts (checked 25 Dec 2026)
+## Sources
+
+**The approach.** The folder, the dashboard, the weekly review, the stress test and the handoff are adapted from Chris Blattman's workflows:
+
+- [Project management](https://claudeblattman.com/workflows/project-management/): project folder, living dashboard, weekly review
+- [Weekly review: the mechanics](https://claudeblattman.com/workflows/weekly-review/)
+- [Stress-Test Any Plan](https://claudeblattman.com/hyperlinks/plan-review-browser): the fresh-chat review with a PROCEED / REVISE FIRST verdict
+- [Starter kit for newcomers](https://claudeblattman.com/starter-kit/newcomers), step 7 "Save where you landed": the handoff
+
+**The tools** (checked 25 Dec 2026; plans change often):
 
 - Codex is included in every ChatGPT plan, including Free: [OpenAI Help](https://help.openai.com/articles/11369540), [Codex quickstart](https://developers.openai.com/codex/quickstart)
 - Claude Cowork (folder access) is in paid plans: [claude.com/cowork](https://claude.com/cowork), [Get started with Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork)
