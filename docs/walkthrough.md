@@ -36,13 +36,10 @@ Some typical examples: a thesis chapter, a research project with co-authors, a g
 
 Open `sources/00_use_case.md` in the template folder and write a few lines under each question. Rough notes are fine: the file becomes your first source. The questions in it:
 
-1. Which project currently lives in your head, your inbox and scattered notes?
-2. When did you last lose track of it: a forgotten decision, a missed deadline, a task nobody owned?
-3. Who else is involved, and how do updates reach you (meetings, email, chat)?
-4. What is the next deadline, and what has to happen before it?
-5. Which documents describe the project today? Which 2–4 could go into a folder?
-6. Would you paste those documents into an AI tool? If not, what can you leave out or replace?
-7. If a dashboard of this project existed, what would you want to see on it every Monday?
+1. Which project is it? What currently lives in your head, your inbox and scattered notes about it?
+2. Who else is involved, and how do updates reach you (meetings, email, chat)?
+3. What is the next deadline, and what has to happen before it?
+4. If a dashboard of this project existed, what would you want to see on it every Monday?
 
 </div>
 
@@ -73,7 +70,7 @@ For example, this could be some relevant papers related to your research, an exa
 
 <div class="check" markdown="1">
 
-Make sure that the documents do not contain any sensitive information / anything you should not share publicly.
+Would you paste each document into an AI tool? If not, leave it out or replace the parts you wouldn't share. Make sure nothing in `sources/` contains sensitive information or anything you should not share publicly.
 
 </div>
 
