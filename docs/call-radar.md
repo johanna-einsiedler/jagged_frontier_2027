@@ -1,8 +1,8 @@
 ---
-title: "A weekly digest of calls and jobs"
+title: "Personalized call radar"
 ---
 
-# A weekly digest of calls and jobs
+# Personalized call radar
 
 Every Monday, ChatGPT searches the web for new funding calls, calls for papers, conference deadlines and job ads, scores them against your research profile, and sends you the list.
 
