@@ -7,12 +7,16 @@
 # ///
 import json
 import sys
+
 import pandas as pd
 import yaml
 
-MIN_COUNT = 10  # categories rarer than this are not listed by name
+MIN_COUNT = 5  # categories rarer than this are also listed under "rare", for you to check
+MAX_CATEGORY_LENGTH = 40  # answers longer than this (typical length) count as free text
 
 src, out = sys.argv[1], sys.argv[2]
+
+
 def load(path):
     p = path.lower()
     if p.endswith((".xlsx", ".xls")):
@@ -32,32 +36,48 @@ def load(path):
         return pd.read_csv(path, encoding="latin-1")
 
 
-df = load(src)
-book = {"file": src.split("/")[-1], "rows": len(df), "variables": {}}
-for col in df.columns:
-    s = df[col]
+def describe(s):
     v = {"label": "", "missing_share": round(float(s.isna().mean()), 3)}
+    if s.isna().all():
+        v["type"] = "empty"
+        return v
+    if pd.api.types.is_datetime64_any_dtype(s):
+        x = s.dropna()
+        v.update(type="datetime", earliest=str(x.min()), latest=str(x.max()))
+        return v
     if pd.api.types.is_numeric_dtype(s):
         x = s.dropna()
         q = x.quantile([0.05, 0.5, 0.95])
         v.update(type="number", whole_numbers=bool((x % 1 == 0).all()),
                  p05=round(float(q[0.05]), 2), median=round(float(q[0.5]), 2),
                  p95=round(float(q[0.95]), 2))
+        return v
+    x = s.dropna().astype(str)
+    counts = x.value_counts()
+    if x.str.contains(";").mean() > 0.5:
+        # several answers in one cell, e.g. "A;B;C;" (multiple choice or a ranking)
+        options = x.str.split(";").explode().str.strip()
+        options = options[options != ""].value_counts()
+        v.update(type="multiple_choice", separator=";",
+                 options={str(k): int(n) for k, n in options.items()})
+    elif (counts.size <= 30 and counts.size < 0.8 * len(x)
+          and x.str.len().median() <= MAX_CATEGORY_LENGTH):
+        # a fixed set of answers that repeat: list them all, flag the rare ones
+        v.update(type="category",
+                 categories={str(k): int(n) for k, n in counts.items()},
+                 rare=[str(k) for k, n in counts.items() if n < MIN_COUNT])
     else:
-        counts = s.value_counts()
-        common = counts[counts >= MIN_COUNT]
-        if s.nunique() <= 30:
-            v.update(type="category",
-                     categories={str(k): int(n) for k, n in common.items()},
-                     rare_values=int(counts[counts < MIN_COUNT].sum()))
-        else:
-            v.update(type="text", distinct_values=int(s.nunique()))
-    if pd.api.types.is_datetime64_any_dtype(s):
-        x = s.dropna()
-        v = {"label": "", "missing_share": v["missing_share"], "type": "datetime",
-             "earliest": str(x.min()), "latest": str(x.max())}
-    book["variables"][col] = v
+        # mostly different answers: free text, IDs, names. Only describe, never list.
+        v.update(type="text", distinct_values=int(counts.size),
+                 typical_length=int(x.str.len().median()))
+    return v
+
+
+df = load(src)
+book = {"file": src.split("/")[-1], "rows": len(df),
+        "variables": {col: describe(df[col]) for col in df.columns}}
 with open(out, "w") as f:
     yaml.safe_dump(book, f, sort_keys=False, allow_unicode=True)
 print(f"Wrote {out}: {len(df.columns)} variables.")
-print("Read it, fill in each label, and delete anything that says too much before the agent sees it.")
+print("Read it, fill in each label, and delete anything that says too much before the agent sees it,")
+print("for example categories listed under 'rare' that could identify a person.")
