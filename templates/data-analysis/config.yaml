@@ -1,0 +1,7 @@
+# Where the code looks for data and writes results.
+# While you work with the agent: the synthetic copy and the project's output folder.
+data_dir: data/synthetic
+output_dir: output
+# To run on the real data yourself (walkthrough step 8), change both lines, e.g.:
+# data_dir: ~/research-data/my-study
+# output_dir: ~/research-data/my-study/output
