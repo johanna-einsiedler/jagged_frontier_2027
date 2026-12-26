@@ -1,0 +1,4 @@
+data/inbox_mine.csv
+output/
+__pycache__/
+.DS_Store
