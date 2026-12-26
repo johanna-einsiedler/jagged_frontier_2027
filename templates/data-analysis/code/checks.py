@@ -3,14 +3,14 @@
 Add your own checks at the bottom, e.g. expected row counts or plausible ranges.
 """
 # /// script
-# dependencies = ["pandas", "pyyaml", "matplotlib"]
+# dependencies = ["pandas", "pyyaml", "matplotlib", "openpyxl"]
 # ///
 import sys
 
 import pandas as pd
 import yaml
 
-from paths import CODEBOOK, DATA_DIR, FIG_DIR, FIGDATA_DIR, PROCESSED_DIR
+from paths import CODEBOOK, DATA_DIR, FIG_DIR, FIGDATA_DIR, PROCESSED_DIR, data_files, load_table
 
 problems = []
 
@@ -29,14 +29,14 @@ book = yaml.safe_load(CODEBOOK.read_text()) or {}
 variables = set((book.get("variables") or {}).keys())
 check(bool(variables), "codebook.yaml lists variables")
 
-data_files = sorted(DATA_DIR.glob("*.csv"))
-check(bool(data_files), f"{len(data_files)} data file(s) found")
-for f in data_files:
-    df = pd.read_csv(f)
+files = data_files()
+check(bool(files), f"{len(files)} data file(s) found")
+for f in files:
+    df = load_table(f)
     print(f"      {f.name}: {len(df)} rows")
     unknown = sorted(set(df.columns) - variables)
     check(not unknown, f"{f.name}: every column is in the codebook" + (f" (not: {unknown})" if unknown else ""))
-    if book.get("rows") and f.name == book.get("file"):
+    if book.get("rows") and len(files) == 1:
         check(len(df) == book["rows"], f"{f.name}: {len(df)} rows, codebook says {book['rows']}")
 
 # 2. Processed files: row counts, no fully duplicated rows
