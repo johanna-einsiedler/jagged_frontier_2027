@@ -1,10 +1,11 @@
 # describe_data.py: run this yourself in a terminal, NOT through Codex.
 # It reads your real data and writes a description without individual values.
 # Usage: uv run describe_data.py ~/research-data/my-study/survey.csv data/codebook.yaml
-# Works with .csv, .xlsx and .xls files (for Excel, the first sheet is read).
+# Works with .csv, .xlsx/.xls (first sheet) and .json/.jsonl files (nested JSON is flattened).
 # /// script
 # dependencies = ["pandas", "pyyaml", "openpyxl"]
 # ///
+import json
 import sys
 import pandas as pd
 import yaml
@@ -12,10 +13,26 @@ import yaml
 MIN_COUNT = 10  # categories rarer than this are not listed by name
 
 src, out = sys.argv[1], sys.argv[2]
-if src.lower().endswith((".xlsx", ".xls")):
-    df = pd.read_excel(src)
-else:
-    df = pd.read_csv(src)
+def load(path):
+    p = path.lower()
+    if p.endswith((".xlsx", ".xls")):
+        return pd.read_excel(path)
+    if p.endswith(".jsonl"):
+        return pd.read_json(path, lines=True)
+    if p.endswith(".json"):
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, dict):  # e.g. {"records": [...]}: use the first list inside
+            lists = [v for v in data.values() if isinstance(v, list)]
+            data = lists[0] if lists else [data]
+        return pd.json_normalize(data)
+    try:
+        return pd.read_csv(path)
+    except UnicodeDecodeError:  # e.g. CSV saved by Excel on Windows
+        return pd.read_csv(path, encoding="latin-1")
+
+
+df = load(src)
 book = {"file": src.split("/")[-1], "rows": len(df), "variables": {}}
 for col in df.columns:
     s = df[col]
