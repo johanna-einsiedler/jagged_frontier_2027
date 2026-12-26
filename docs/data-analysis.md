@@ -221,12 +221,7 @@ The folder, `AGENTS.md`, the synthetic copy and the checks work with any of thes
 | --- | --- | --- | --- |
 | **Codex** (ChatGPT app, CLI, VS Code) | Free plan for quick tasks; more with Plus | This tutorial | Reads `AGENTS.md` by itself |
 | **Claude Code** (terminal, VS Code, Claude desktop) | Paid plans only (Pro and up) | The setup most economists write about | Reads `CLAUDE.md`: put one line in it, `@AGENTS.md`, to reuse the same rules. Hide the data folder with a deny rule in its permission settings |
-| **Posit Assistant** (Positron or RStudio) | Free with your own model key, or Posit AI Pass | R users; it sees your data frames and plots live | Seeing live data frames is the opposite of hiding the data: use it only with synthetic or public data |
-| **marimo + marimo-pair** | Free and open source; you still need a model | Python notebooks the agent edits live | Each notebook is a plain `.py` file that carries its own environment |
 | **GitHub Copilot** (VS Code, Positron) | Copilot Free with small quotas; free for students | Inline suggestions while you write code yourself | Check the quotas when you start: they changed during 2026 |
-| **Local model** (Ollama or LM Studio, with OpenCode) | Free, needs a strong laptop | Data that must not leave your computer | Noticeably weaker than cloud models; a UCL benchmark found the best open model fully solved 75% of 20 data-preparation tasks |
-
-Gemini CLI no longer has a free personal tier (since June 2026); many older guides that say it does are out of date.
 
 ### Keeping your data away from other agents
 
@@ -245,9 +240,6 @@ Every tool has its own settings, and each covers only that tool. Set them up for
 
 - These rules cover Claude’s own file tools and simple commands like `cat`, but not a Python or R script that opens files itself. For that, also switch on its sandbox (and the setting that stops it retrying outside the sandbox). Test it the same way as in step 2.
 - **GitHub Copilot (VS Code, Positron):** open only the project folder, never a folder that contains the data, and do not let it run terminal commands without asking you.
-- **Posit Assistant:** it sees whatever is loaded in your R session. Never load real data in a session where the assistant is switched on.
-- **marimo:** the notebook runs as you and can open any file. Keep the data out of reach through `config.yaml` and the folder rules, not the notebook.
-- **Local model (Ollama or LM Studio, with OpenCode):** the data does not leave your computer, but the agent can still read and run anything. Set OpenCode to ask before it edits files or runs commands.
 
 ## Sources
 
@@ -266,10 +258,8 @@ Every tool has its own settings, and each covers only that tool. Set them up for
 
 - Alizadeh et al., [AI coding agents can reproduce social science findings](https://arxiv.org/pdf/2606.11447) (2026): agents can be nudged toward confirmatory specification search
 - Lyttelton, Massenkoff & Wilmers, [Can coding agents accelerate social science?](https://www.anthropic.com/research/social-science-rct) (Anthropic RCT, Dec 2026): more projects started, not more papers finished
-- Nixon et al., [Agentic coding without the cloud](https://arxiv.org/pdf/2607.21482) (UCL, 2026): local open models for data preparation
 
 **Tool facts** (checked 26 Dec 2026; plans change often):
 
 - Codex sandbox and permission profiles: [Sandboxing](https://developers.openai.com/codex/concepts/sandboxing), [Permissions](https://learn.chatgpt.com/docs/permissions), [Approvals and security](https://developers.openai.com/codex/agent-approvals-security)
 - Codex in ChatGPT plans: [OpenAI Help](https://help.openai.com/articles/11369540)
-- Posit Assistant: [Posit AI Pass](https://posit.co/blog/posit-ai-now-posit-ai-pass); Gemini CLI: [README](https://github.com/google-gemini/gemini-cli/blob/main/README.md)
