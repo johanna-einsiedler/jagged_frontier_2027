@@ -6,17 +6,15 @@ title: "Personalized call radar"
 
 Once a week, have an AI search the web for new funding calls, calls for papers, conference deadlines and job ads that match your profile and send you the list.
 
-**You need:** a free personal Google account, for Gemini. Other AI assistants work too, most of them only on a paid plan. This tutorial uses the free Gemini version, the setup is very similar: see [Other assistants](#other-assistants) at the end of this page.
+**You need:** a free personal Google account, for Gemini. Other AI assistants work too, but most of them only on a paid plan. This tutorial uses the free Gemini version, the setup is very similar: see [Other assistants](#other-assistants) at the end of this page.
 
 **How it works:** You write a prompt that contains information about who you are, where the AI should look, and what the weekly digest should look like. The task then runs every week.
 
 ## 1 · Write your profile
 
-The profile decides what makes the list. Short and concrete beats complete. The section "Leave out" matters most: it keeps the digest short.
-
 <div class="do" markdown="1">
 
-Copy this block into a note. Fill in the brackets yourself, or let Gemini do it in step 2:
+Copy this block into a note. Fill in the brackets yourself, or let Gemini do it in step 2. Feel free to delete or add lines depending on e.g. whether you are currently looking for jobs or not.
 
 ```text
 MY PROFILE
@@ -62,7 +60,7 @@ Only attach what you would be fine sharing with Gemini. Published papers and pub
 
 ## 3 · List the sources to check first
 
-Open web search alone is uneven. A fixed list of places you trust makes it much more reliable: the funders, job boards and conference lists you would check yourself.
+Open web search alone might miss things. Adding a fixed list of places you already know that you are interested in or where you have previously found relevant information, can improve the relevance of your results.
 
 <div class="do" markdown="1">
 
@@ -83,8 +81,8 @@ Run it once by hand before you schedule it, so you can fix it while you watch.
 <div class="do" markdown="1">
 
 1. Open a **new chat** on gemini.google.com and paste the prompt below, with your profile and sources filled in.
-2. Read the answer. Open three of the links: does the page exist, and does the deadline match?
-3. Change the prompt until you are happy with the list. Usually that means a sharper "Leave out".
+2. Read the answer. Open a few links and check whether you think those are relevant.
+3. Change the prompt and/or let the AI know which results are most or least relevant to you.
 
 </div>
 
@@ -113,8 +111,14 @@ End with one line: how many items you left out, and why.
 
 <div class="do" markdown="1">
 
-1. In the **same Gemini chat** where the test worked, write: "Run this every Monday morning."
-2. Gemini replies with a summary of the schedule. Check the day, the time, and that it runs the whole prompt.
+1. Click on "Scheduled" on the left side.
+
+   ![The Gemini sidebar with "Scheduled" highlighted](assets/img/call-radar-scheduled.png)
+
+2. Click on edit & copy your prompt in the plan. Then choose a time and frequency to repeat it.
+
+   ![The Scheduled page with the form for a new schedule: name, plan, repeat, time](assets/img/call-radar-new-schedule.png)
+
 3. To find or change it later: **Scheduled** in the Gemini sidebar, or **Settings and help → Scheduled actions**.
 
 </div>
@@ -124,11 +128,8 @@ End with one line: how many items you left out, and why.
 - The digest arrives as a notification on your phone and as an unread chat on gemini.google.com, not by email.
 - History (Gemini Apps Activity) must be on, or schedules don't work.
 - Open the results now and then: Gemini can turn a schedule off after a while of inactivity. You can turn it back on.
-- No schedule option yet? Google is rolling it out to personal accounts gradually.
 
 </div>
-
-**Fallback, always works:** keep the tested prompt in a note, set a calendar reminder for Monday morning, and paste it into a new chat yourself. Two minutes a week.
 
 ## 6 · After four weeks: tune it
 
