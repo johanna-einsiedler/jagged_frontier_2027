@@ -6,7 +6,7 @@ title: "Personalized call radar"
 
 Once a week, have an AI search the web for new funding calls, calls for papers, conference deadlines and job ads that match your profile and send you the list.
 
-**You need:** a free ChatGPT account. Other AI assistants work too, but require a paid account. This tutorial uses the free ChatGPT version, the setup is very similar: see [Other assistants](#other-assistants) at the end of this page.
+**You need:** a free personal Google account, for Gemini. Other AI assistants work too, most of them only on a paid plan. This tutorial uses the free Gemini version, the setup is very similar: see [Other assistants](#other-assistants) at the end of this page.
 
 **How it works:** You write a prompt that contains information about who you are, where the AI should look, and what the weekly digest should look like. The task then runs every week.
 
@@ -16,7 +16,7 @@ The profile decides what makes the list. Short and concrete beats complete. The 
 
 <div class="do" markdown="1">
 
-Copy this block into a note. Fill in the brackets yourself, or let ChatGPT do it in step 2:
+Copy this block into a note. Fill in the brackets yourself, or let Gemini do it in step 2:
 
 ```text
 MY PROFILE
@@ -32,13 +32,13 @@ Leave out: [e.g. calls for PhD students only, clinical trials, anything needing 
 
 </div>
 
-## 2 · Let ChatGPT fill it in from your work
+## 2 · Let Gemini fill it in from your work
 
-ChatGPT writes a sharper profile when it can see what you have done: your publications, and calls you applied to before.
+Gemini writes a sharper profile when it can see what you have done: your publications, and calls you applied to before.
 
 <div class="do" markdown="1">
 
-1. Open a **new chat** in ChatGPT and paste the prompt below, with your profile block and your Google Scholar link.
+1. Open a **new chat** on gemini.google.com and paste the prompt below, with your profile block and your Google Scholar link.
 2. Attach a few files: your CV, two or three of your papers, and the texts of calls you applied to before.
 3. Answer its questions, then read the profile it gives you. Correct anything that is off, and keep it to one screen.
 
@@ -56,7 +56,7 @@ My Google Scholar page: [link]
 
 <div class="check" markdown="1">
 
-Only attach what you would be fine sharing with ChatGPT. Published papers and public call texts are fine; unpublished applications, reviews and anything with other people's data are not. Free accounts can only upload a few files.
+Only attach what you would be fine sharing with Gemini. Published papers and public call texts are fine; unpublished applications, reviews and anything with other people's data are not. Free accounts can only upload a few files.
 
 </div>
 
@@ -72,7 +72,7 @@ Open web search alone is uneven. A fixed list of places you trust makes it much 
 
 <div class="check" markdown="1">
 
-If ChatGPT suggests sources, open each address before you keep it. A made-up address looks just as real as a correct one.
+If Gemini suggests sources, open each address before you keep it. A made-up address looks just as real as a correct one.
 
 </div>
 
@@ -82,7 +82,7 @@ Run it once by hand before you schedule it, so you can fix it while you watch.
 
 <div class="do" markdown="1">
 
-1. Open a **new chat** in ChatGPT and paste the prompt below, with your profile and sources filled in.
+1. Open a **new chat** on gemini.google.com and paste the prompt below, with your profile and sources filled in.
 2. Read the answer. Open three of the links: does the page exist, and does the deadline match?
 3. Change the prompt until you are happy with the list. Usually that means a sharper "Leave out".
 
@@ -113,14 +113,22 @@ End with one line: how many items you left out, and why.
 
 <div class="do" markdown="1">
 
-1. Open **Scheduled** in the ChatGPT sidebar and choose **New task**. In the desktop app: the ChatGPT menu at the top left, then **Scheduled**.
-2. Paste your tested prompt.
-3. Set it to repeat **weekly on Monday**, in the **morning**.
-4. Under **Settings → Notifications**, choose how the digest reaches you: **Email**, **Push**, or both.
+1. In the **same Gemini chat** where the test worked, write: "Run this every Monday morning."
+2. Gemini replies with a summary of the schedule. Check the day, the time, and that it runs the whole prompt.
+3. To find or change it later: **Scheduled** in the Gemini sidebar, or **Settings and help → Scheduled actions**.
 
 </div>
 
-You can also type into any chat: "Run this every Monday morning", followed by the prompt.
+<div class="check" markdown="1">
+
+- The digest arrives as a notification on your phone and as an unread chat on gemini.google.com, not by email.
+- History (Gemini Apps Activity) must be on, or schedules don't work.
+- Open the results now and then: Gemini can turn a schedule off after a while of inactivity. You can turn it back on.
+- No schedule option yet? Google is rolling it out to personal accounts gradually.
+
+</div>
+
+**Fallback, always works:** keep the tested prompt in a note, set a calendar reminder for Monday morning, and paste it into a new chat yourself. Two minutes a week.
 
 ## 6 · After four weeks: tune it
 
@@ -137,10 +145,10 @@ To edit the task: open **Scheduled**, then the task, then edit the prompt or the
 
 The same prompt works in other assistants with scheduled tasks. Steps 1–4 and 6 stay the same; only step 5 is different.
 
-| Assistant | Plan | Where to schedule it |
+| Assistant | Plan | How to schedule it |
 | --- | --- | --- |
-| **ChatGPT** | Free (3 active tasks) | **Scheduled** in the sidebar → **New task** |
-| **Gemini** | Google's help page describes scheduled actions with and without a Google AI plan; up to 10 active | Ask in a chat on gemini.google.com ("every Monday morning, …"), or **Settings and help → Scheduled actions** |
+| **Gemini** | Free with a personal Google account, up to 10 active | In the chat: "Run this every Monday morning" |
+| **ChatGPT** | Free, 3 active tasks. In our test the scheduled run could not search the web | **Scheduled** in the sidebar → **New task** |
 | **Claude** | Paid plans (Pro and up) | **Scheduled** in the sidebar → **New task** |
 | **Perplexity** | Pro and up | Your profile → **Tasks** → **+** → **Scheduled** |
 
@@ -149,9 +157,9 @@ The same prompt works in other assistants with scheduled tasks. Steps 1–4 and 
 ## Sources
 
 - Scheduled tasks in ChatGPT: limits for Free (3 active tasks, at most once a day, time windows), notifications and the Scheduled page: [OpenAI Help](https://help.openai.com/en/articles/10291617)
-- Gemini scheduled actions: [Google Gemini Help](https://support.google.com/gemini/answer/16316416)
+- Gemini scheduled actions, who can use them, limits and delivery: [Google Gemini Help](https://support.google.com/gemini/answer/16316416)
 - Claude scheduled tasks, on paid plans: [Claude Help Center](https://support.claude.com/en/articles/13854387)
 - Perplexity Tasks, on Pro and higher plans: Perplexity's Tasks page in your profile (no public help page found)
 - fundingradar.eu sources and digest: [about page](https://fundingradar.eu/about)
 
-Checked 25 Dec 2026. Plans and limits change often.
+Checked 25 Dec 2026. Plans and limits may change.
