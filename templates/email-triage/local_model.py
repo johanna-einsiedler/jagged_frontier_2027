@@ -80,7 +80,7 @@ class LocalModel:
                 body["format"] = schema
             elif json_mode:
                 body["format"] = "json"
-            r = _request(f"{self.url}/api/chat", body)
+            r = self._ollama_chat(body)
             text = r["message"]["content"]
             info = {"prompt_tokens": r.get("prompt_eval_count"),
                     "completion_tokens": r.get("eval_count"),
@@ -100,6 +100,16 @@ class LocalModel:
                     "stopped_early": choice.get("finish_reason") == "length"}
         info["seconds"] = round(time.time() - t0, 1)
         return _strip_thinking(text), info
+
+
+    def _ollama_chat(self, body):
+        """Ask with thinking switched off; repeat without that setting if the model refuses it."""
+        try:
+            return _request(f"{self.url}/api/chat", {**body, "think": False})
+        except RuntimeError as e:
+            if "think" not in str(e).lower():
+                raise
+            return _request(f"{self.url}/api/chat", body)
 
 
 def _is_local(url):
