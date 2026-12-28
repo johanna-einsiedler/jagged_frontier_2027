@@ -6,6 +6,11 @@ title: "Jagged Frontier 2027"
 
 Course material for participants.
 
+## Small AI hacks
+
+- [Twelve small AI hacks](hacks.html): habits that take three minutes to try, each with a way to check the result
+- [Work on your Overleaf paper with a coding agent](overleaf-git.html): the long version of hack 2, with Git
+
 ## Use cases
 
 1. [Personalized call radar](call-radar.html): a weekly digest of funding calls, calls for papers, conferences and jobs
