@@ -170,7 +170,7 @@ Who you are, what you work on, what you always want and what you never want: wri
 <div class="check" markdown="1">
 
 - Write in a normal voice and say why a rule exists. Anthropic’s prompting guide says that capital letters and “YOU MUST” make its recent models overdo things.
-- This is the first step towards your own assistant, which the first use case builds.
+- This is the first step towards your own assistant: see the use case [Build your own project management assistant](walkthrough.html).
 
 </div>
 
