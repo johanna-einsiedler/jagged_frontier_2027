@@ -9,7 +9,6 @@ Course material for participants.
 ## Small AI hacks
 
 - [Twelve small AI hacks](hacks.html): habits that take three minutes to try, each with a way to check the result
-- [Work on your Overleaf paper with a coding agent](overleaf-git.html): the long version of hack 2, with Git
 
 ## Use cases
 
