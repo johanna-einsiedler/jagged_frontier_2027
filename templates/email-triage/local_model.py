@@ -68,8 +68,10 @@ class LocalModel:
         return [m["id"] for m in _request(f"{self.url}/v1/models")["data"]]
 
     def chat(self, system, user, schema=None, json_mode=False, num_ctx=8192,
-             max_tokens=1024, temperature=0.0, seed=1):
-        """Returns (text, info). schema: a JSON schema the answer must follow."""
+             max_tokens=1024, temperature=0.0, seed=1, think=False):
+        """Returns (text, info). schema: a JSON schema the answer must follow.
+        think=True lets a model with a thinking mode reason before it answers (Ollama only). It is slower,
+        and the thinking counts towards max_tokens."""
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         t0 = time.time()
         if self.kind == "ollama":
@@ -80,11 +82,12 @@ class LocalModel:
                 body["format"] = schema
             elif json_mode:
                 body["format"] = "json"
-            r = self._ollama_chat(body)
+            r = self._ollama_chat(body, think)
             text = r["message"]["content"]
             info = {"prompt_tokens": r.get("prompt_eval_count"),
                     "completion_tokens": r.get("eval_count"),
-                    "stopped_early": r.get("done_reason") == "length"}
+                    "stopped_early": r.get("done_reason") == "length",
+                    "thinking_chars": len(r["message"].get("thinking") or "")}
         else:
             body = {"model": self.model, "messages": messages, "stream": False,
                     "temperature": temperature, "seed": seed, "max_tokens": max_tokens}
@@ -102,10 +105,10 @@ class LocalModel:
         return _strip_thinking(text), info
 
 
-    def _ollama_chat(self, body):
-        """Ask with thinking switched off; repeat without that setting if the model refuses it."""
+    def _ollama_chat(self, body, think=False):
+        """Ask with thinking switched off (or on, if asked for); repeat without that setting if the model refuses it."""
         try:
-            return _request(f"{self.url}/api/chat", {**body, "think": False})
+            return _request(f"{self.url}/api/chat", {**body, "think": bool(think)})
         except RuntimeError as e:
             if "think" not in str(e).lower():
                 raise
